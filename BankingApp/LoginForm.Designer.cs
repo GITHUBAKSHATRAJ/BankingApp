@@ -2,21 +2,8 @@ namespace BankingApp
 {
     partial class LoginForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
@@ -33,86 +20,75 @@ namespace BankingApp
             btnLogin = new Button();
             btnRegister = new Button();
             SuspendLayout();
-            // 
-            // lblTitle
-            // 
+
             lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblTitle.Location = new Point(30, 24);
+            lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblTitle.Location = new Point(60, 40);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(202, 30);
+            lblTitle.Size = new Size(224, 32);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Simple Bank Login";
-            // 
-            // lblHint
-            // 
+
             lblHint.AutoSize = true;
+            lblHint.Font = new Font("Segoe UI", 9.5F);
             lblHint.ForeColor = Color.DimGray;
-            lblHint.Location = new Point(32, 62);
+            lblHint.Location = new Point(62, 78);
             lblHint.Name = "lblHint";
-            lblHint.Size = new Size(216, 15);
+            lblHint.Size = new Size(254, 17);
             lblHint.TabIndex = 1;
             lblHint.Text = "Demo login: username 'user' | PIN '1234'";
-            // 
-            // lblUsername
-            // 
+
             lblUsername.AutoSize = true;
-            lblUsername.Location = new Point(30, 100);
+            lblUsername.Font = new Font("Segoe UI", 10F);
+            lblUsername.Location = new Point(60, 125);
             lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(63, 15);
+            lblUsername.Size = new Size(74, 19);
             lblUsername.TabIndex = 2;
             lblUsername.Text = "Username:";
-            // 
-            // txtUsername
-            // 
-            txtUsername.Location = new Point(30, 121);
+
+            txtUsername.Font = new Font("Segoe UI", 10.5F);
+            txtUsername.Location = new Point(60, 150);
             txtUsername.Name = "txtUsername";
-            txtUsername.Size = new Size(330, 23);
+            txtUsername.Size = new Size(440, 26);
             txtUsername.TabIndex = 3;
-            // 
-            // lblPin
-            // 
+
             lblPin.AutoSize = true;
-            lblPin.Location = new Point(30, 160);
+            lblPin.Font = new Font("Segoe UI", 10F);
+            lblPin.Location = new Point(60, 195);
             lblPin.Name = "lblPin";
-            lblPin.Size = new Size(29, 15);
+            lblPin.Size = new Size(34, 19);
             lblPin.TabIndex = 4;
             lblPin.Text = "PIN:";
-            // 
-            // txtPin
-            // 
-            txtPin.Location = new Point(30, 181);
+
+            txtPin.Font = new Font("Segoe UI", 10.5F);
+            txtPin.Location = new Point(60, 220);
             txtPin.Name = "txtPin";
-            txtPin.Size = new Size(330, 23);
+            txtPin.Size = new Size(440, 26);
             txtPin.TabIndex = 5;
             txtPin.UseSystemPasswordChar = true;
-            // 
-            // btnLogin
-            // 
-            btnLogin.Location = new Point(30, 232);
+
+            btnLogin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnLogin.Location = new Point(60, 285);
             btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(155, 36);
+            btnLogin.Size = new Size(210, 38);
             btnLogin.TabIndex = 6;
             btnLogin.Text = "Login";
             btnLogin.UseVisualStyleBackColor = true;
             btnLogin.Click += btnLogin_Click;
-            // 
-            // btnRegister
-            // 
-            btnRegister.Location = new Point(205, 232);
+
+            btnRegister.Font = new Font("Segoe UI", 10F);
+            btnRegister.Location = new Point(290, 285);
             btnRegister.Name = "btnRegister";
-            btnRegister.Size = new Size(155, 36);
+            btnRegister.Size = new Size(210, 38);
             btnRegister.TabIndex = 7;
             btnRegister.Text = "Create Account";
             btnRegister.UseVisualStyleBackColor = true;
             btnRegister.Click += btnRegister_Click;
-            // 
-            // LoginForm
-            // 
+
             AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(394, 300);
+            ClientSize = new Size(560, 460);
             Controls.Add(btnRegister);
             Controls.Add(btnLogin);
             Controls.Add(txtPin);

@@ -1,31 +1,14 @@
 namespace BankingApp
 {
-    partial class Form1
+    partial class DashboardForm
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             lblWelcome = new Label();
@@ -39,106 +22,92 @@ namespace BankingApp
             lblHistory = new Label();
             lstHistory = new ListBox();
             SuspendLayout();
-            // 
-            // lblWelcome
-            // 
+
             lblWelcome.AutoSize = true;
             lblWelcome.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblWelcome.Location = new Point(25, 20);
+            lblWelcome.Location = new Point(35, 25);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(100, 25);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Welcome!";
-            // 
-            // btnLogout
-            // 
-            btnLogout.Location = new Point(425, 18);
+
+            btnLogout.Font = new Font("Segoe UI", 9.5F);
+            btnLogout.Location = new Point(425, 20);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(90, 32);
+            btnLogout.Size = new Size(100, 32);
             btnLogout.TabIndex = 1;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = true;
             btnLogout.Click += btnLogout_Click;
-            // 
-            // lblBalanceTitle
-            // 
+
             lblBalanceTitle.AutoSize = true;
+            lblBalanceTitle.Font = new Font("Segoe UI", 9F);
             lblBalanceTitle.ForeColor = Color.DimGray;
-            lblBalanceTitle.Location = new Point(25, 62);
+            lblBalanceTitle.Location = new Point(35, 68);
             lblBalanceTitle.Name = "lblBalanceTitle";
             lblBalanceTitle.Size = new Size(95, 15);
             lblBalanceTitle.TabIndex = 2;
             lblBalanceTitle.Text = "Current Balance:";
-            // 
-            // lblBalance
-            // 
+
             lblBalance.AutoSize = true;
             lblBalance.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblBalance.ForeColor = Color.DarkGreen;
-            lblBalance.Location = new Point(25, 84);
+            lblBalance.Location = new Point(35, 88);
             lblBalance.Name = "lblBalance";
             lblBalance.Size = new Size(85, 37);
             lblBalance.TabIndex = 3;
             lblBalance.Text = "$0.00";
-            // 
-            // lblAmount
-            // 
+
             lblAmount.AutoSize = true;
-            lblAmount.Location = new Point(25, 144);
+            lblAmount.Font = new Font("Segoe UI", 9.5F);
+            lblAmount.Location = new Point(35, 142);
             lblAmount.Name = "lblAmount";
-            lblAmount.Size = new Size(85, 15);
+            lblAmount.Size = new Size(90, 17);
             lblAmount.TabIndex = 4;
             lblAmount.Text = "Enter Amount:";
-            // 
-            // txtAmount
-            // 
-            txtAmount.Location = new Point(25, 166);
+
+            txtAmount.Font = new Font("Segoe UI", 10.5F);
+            txtAmount.Location = new Point(35, 165);
             txtAmount.Name = "txtAmount";
-            txtAmount.Size = new Size(220, 23);
+            txtAmount.Size = new Size(220, 26);
             txtAmount.TabIndex = 5;
-            // 
-            // btnDeposit
-            // 
-            btnDeposit.Location = new Point(265, 162);
+
+            btnDeposit.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnDeposit.Location = new Point(275, 161);
             btnDeposit.Name = "btnDeposit";
-            btnDeposit.Size = new Size(115, 34);
+            btnDeposit.Size = new Size(115, 35);
             btnDeposit.TabIndex = 6;
             btnDeposit.Text = "Deposit";
             btnDeposit.UseVisualStyleBackColor = true;
             btnDeposit.Click += btnDeposit_Click;
-            // 
-            // btnWithdraw
-            // 
-            btnWithdraw.Location = new Point(395, 162);
+
+            btnWithdraw.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnWithdraw.Location = new Point(405, 161);
             btnWithdraw.Name = "btnWithdraw";
-            btnWithdraw.Size = new Size(120, 34);
+            btnWithdraw.Size = new Size(120, 35);
             btnWithdraw.TabIndex = 7;
             btnWithdraw.Text = "Withdraw";
             btnWithdraw.UseVisualStyleBackColor = true;
             btnWithdraw.Click += btnWithdraw_Click;
-            // 
-            // lblHistory
-            // 
+
             lblHistory.AutoSize = true;
-            lblHistory.Location = new Point(25, 214);
+            lblHistory.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblHistory.Location = new Point(35, 218);
             lblHistory.Name = "lblHistory";
-            lblHistory.Size = new Size(114, 15);
+            lblHistory.Size = new Size(130, 17);
             lblHistory.TabIndex = 8;
             lblHistory.Text = "Transaction History:";
-            // 
-            // lstHistory
-            // 
+
+            lstHistory.Font = new Font("Segoe UI", 9.5F);
             lstHistory.FormattingEnabled = true;
-            lstHistory.Location = new Point(25, 238);
+            lstHistory.Location = new Point(35, 242);
             lstHistory.Name = "lstHistory";
-            lstHistory.Size = new Size(490, 169);
+            lstHistory.Size = new Size(490, 185);
             lstHistory.TabIndex = 9;
-            // 
-            // Form1
-            // 
+
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(540, 435);
+            ClientSize = new Size(560, 460);
             Controls.Add(lstHistory);
             Controls.Add(lblHistory);
             Controls.Add(btnWithdraw);
@@ -151,7 +120,7 @@ namespace BankingApp
             Controls.Add(lblWelcome);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
-            Name = "Form1";
+            Name = "DashboardForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Simple Bank - Dashboard";
             ResumeLayout(false);

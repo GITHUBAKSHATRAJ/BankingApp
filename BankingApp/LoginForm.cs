@@ -51,7 +51,7 @@ namespace BankingApp
 
         private void OpenDashboard(BankAccount account)
         {
-            var dashboard = new Form1(account);
+            var dashboard = new DashboardForm(account);
             dashboard.FormClosed += (_, _) =>
             {
                 if (dashboard.LoggedOut)

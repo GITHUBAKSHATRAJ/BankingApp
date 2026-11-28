@@ -1,28 +1,35 @@
 namespace BankingApp
 {
-    /// <summary>
-    /// Represents a single user's bank account with balance and transaction history.
-    /// </summary>
+    public record Transaction(DateTime Timestamp, string Action, decimal Amount, decimal BalanceAfter)
+    {
+        public override string ToString() =>
+            $"[{Timestamp:yyyy-MM-dd HH:mm:ss}] {Action}: {Amount:C2} | Balance: {BalanceAfter:C2}";
+    }
+
     public class BankAccount
     {
+        private readonly string _pin;
+        private readonly List<Transaction> _transactionHistory = [];
+
         public string AccountHolder { get; }
         public string Username { get; }
-        public string Pin { get; }
         public decimal Balance { get; private set; }
-        public List<string> TransactionHistory { get; } = new();
+        public IReadOnlyList<Transaction> TransactionHistory => _transactionHistory.AsReadOnly();
 
         public BankAccount(string accountHolder, string username, string pin, decimal initialBalance = 0m)
         {
             AccountHolder = accountHolder;
             Username = username;
-            Pin = pin;
+            _pin = pin;
             Balance = initialBalance;
 
             if (initialBalance > 0m)
             {
-                AddHistory("Opening Balance", initialBalance);
+                RecordTransaction("Opening Balance", initialBalance);
             }
         }
+
+        public bool VerifyPin(string pin) => _pin == pin;
 
         public bool Deposit(decimal amount, out string errorMessage)
         {
@@ -33,7 +40,7 @@ namespace BankingApp
             }
 
             Balance += amount;
-            AddHistory("Deposit", amount);
+            RecordTransaction("Deposit", amount);
             errorMessage = string.Empty;
             return true;
         }
@@ -53,35 +60,30 @@ namespace BankingApp
             }
 
             Balance -= amount;
-            AddHistory("Withdraw", amount);
+            RecordTransaction("Withdraw", amount);
             errorMessage = string.Empty;
             return true;
         }
 
-        private void AddHistory(string action, decimal amount)
+        private void RecordTransaction(string action, decimal amount)
         {
-            string timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-            // Insert at index 0 so the newest transaction appears at the top.
-            TransactionHistory.Insert(0, $"[{timestamp}] {action}: {amount:C2} | Balance: {Balance:C2}");
+            _transactionHistory.Insert(0, new Transaction(DateTime.Now, action, amount, Balance));
         }
     }
 
-    /// <summary>
-    /// Simple in-memory store holding accounts for the current app session.
-    /// </summary>
     public static class BankStore
     {
-        private static readonly List<BankAccount> Accounts = new()
-        {
+        private static readonly List<BankAccount> Accounts =
+        [
             new BankAccount("Demo User", "user", "1234", 1000m)
-        };
+        ];
 
         public static BankAccount? Login(string username, string pin)
         {
             string cleanUser = username.Trim();
             return Accounts.FirstOrDefault(a =>
                 string.Equals(a.Username, cleanUser, StringComparison.OrdinalIgnoreCase) &&
-                a.Pin == pin);
+                a.VerifyPin(pin));
         }
 
         public static BankAccount? Register(string accountHolder, string username, string pin, out string errorMessage)

@@ -1,16 +1,14 @@
+using System.Globalization;
+
 namespace BankingApp
 {
-    public partial class Form1 : Form
+    public partial class DashboardForm : Form
     {
         private readonly BankAccount _account;
 
         public bool LoggedOut { get; private set; }
 
-        public Form1() : this(new BankAccount("Demo User", "user", "1234", 1000m))
-        {
-        }
-
-        public Form1(BankAccount account)
+        public DashboardForm(BankAccount account)
         {
             _account = account;
             InitializeComponent();
@@ -59,7 +57,7 @@ namespace BankingApp
 
         private bool TryGetAmount(out decimal amount)
         {
-            if (!decimal.TryParse(txtAmount.Text.Trim(), out amount) || amount <= 0m)
+            if (!decimal.TryParse(txtAmount.Text.Trim(), NumberStyles.Number, CultureInfo.CurrentCulture, out amount) || amount <= 0m)
             {
                 MessageBox.Show(
                     "Please enter a valid positive number (for example: 50 or 25.50).",
@@ -78,11 +76,13 @@ namespace BankingApp
             lblWelcome.Text = $"Welcome, {_account.AccountHolder}!";
             lblBalance.Text = _account.Balance.ToString("C2");
 
+            lstHistory.BeginUpdate();
             lstHistory.Items.Clear();
-            foreach (string entry in _account.TransactionHistory)
+            foreach (Transaction entry in _account.TransactionHistory)
             {
-                lstHistory.Items.Add(entry);
+                lstHistory.Items.Add(entry.ToString());
             }
+            lstHistory.EndUpdate();
         }
     }
 }
